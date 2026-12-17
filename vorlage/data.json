@@ -1,0 +1,4 @@
+{"at":"2026-12-16T12:00:00Z","weight":{"kg":80.2,"date":"2026-12-16","prevKg":80.6,"prevDate":"2026-12-15"},"proteinGoal":130,"deficitTarget":500,
+ "goal":{"startKg":82,"targetKg":76,"start":"2026-12-01","end":"2027-03-31"},
+ "today":{"date":"2026-12-16","base":2500,"extra":0,"eaten":1200,"protein":70,"health":3,"tip":{"title":"Linsensalat mit Feta","why":"Bringt Protein Richtung Ziel und Gemüse auf 400 g."}},
+ "days":[{"date":"2026-12-15","base":2500,"extra":0,"eaten":1900,"protein":125,"health":4}]}

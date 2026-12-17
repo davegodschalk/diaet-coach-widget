@@ -1,0 +1,32 @@
+{
+ "name": "Tageswerte Diät",
+ "prompt": "Widget für meine Diät: Gewicht mit Tendenz, Protein heute, Kalorien gegessen / Verbrauch, Defizit und was bis zum Soll-Defizit noch gegessen werden darf, Gesundheitsscore als Punkte im Balken, Empfehlung für die nächste Mahlzeit, optional Fortschritt zum Zielgewicht. Der Coach schreibt die Werte nach jedem Foto in die Daten.",
+ "look": {
+  "level": 3,
+  "style": "Energy ledger",
+  "idea": "Wie viel vom Tagesverbrauch schon gegessen ist",
+  "hero": "Gewicht in kg, darunter die Kalorienbilanz als Balken",
+  "archetype": "level",
+  "palette": "Neongrün #39FF6A auf #0E1116",
+  "type": "rounded, Gewicht 34"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "feed": true,
+ "updates": [
+  {
+   "kind": "chat",
+   "origin": "inferred",
+   "words": "Der Coach trägt nach jedem Foto die neuen Tageswerte ein"
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ],
+ "skill": "94bc71aa.3d560037",
+ "harness": "1.1"
+}
