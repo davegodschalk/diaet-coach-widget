@@ -1,4 +1,102 @@
-{"at":"2026-12-16T12:00:00Z","weight":{"kg":80.2,"date":"2026-12-16","prevKg":80.6,"prevDate":"2026-12-15"},"proteinGoal":130,"deficitTarget":500,
- "goal":{"startKg":82,"targetKg":76,"start":"2026-12-01","end":"2027-03-31"},
- "today":{"date":"2026-12-16","base":2500,"extra":0,"eaten":1200,"protein":70,"health":3,"tip":{"title":"Linsensalat mit Feta","why":"Bringt Protein Richtung Ziel und Gemüse auf 400 g."}},
- "days":[{"date":"2026-12-15","base":2500,"extra":0,"eaten":1900,"protein":125,"health":4}]}
+{
+ "at": "2026-01-15T15:00:00Z",
+ "weight": {
+  "kg": 80.2,
+  "date": "2026-01-15",
+  "prevKg": 80.6,
+  "prevDate": "2026-01-14"
+ },
+ "proteinGoal": 130,
+ "deficitTarget": 500,
+ "goal": {
+  "startKg": 82,
+  "targetKg": 76,
+  "start": "2026-01-01",
+  "end": "2026-04-30"
+ },
+ "today": {
+  "date": "2026-01-15",
+  "base": 2500,
+  "extra": 0,
+  "eaten": 1200,
+  "protein": 70,
+  "health": 3,
+  "tip": {
+   "title": "Linsensalat mit Feta",
+   "why": "~550 kcal, ~30 g Protein, dazu viel Gemüse."
+  },
+  "alts": [
+   {
+    "title": "Ofenlachs mit Brokkoli",
+    "why": "~500 kcal, ~40 g Protein, gute Fette."
+   },
+   {
+    "title": "Skyr mit Hafer und Beeren",
+    "why": "~400 kcal, ~35 g Protein, geht schnell."
+   }
+  ]
+ },
+ "morning": {
+  "date": "2026-01-16",
+  "tip": {
+   "title": "Rührei mit Tomaten",
+   "why": "~350 kcal, ~25 g Protein."
+  },
+  "alts": [
+   {
+    "title": "Quark mit Apfel",
+    "why": "~300 kcal, ~30 g Protein."
+   }
+  ]
+ },
+ "days": [
+  {
+   "date": "2026-01-09",
+   "base": 2500,
+   "extra": 0,
+   "eaten": 1900,
+   "protein": 125,
+   "health": 4
+  },
+  {
+   "date": "2026-01-10",
+   "base": 2500,
+   "extra": 0,
+   "eaten": 2150,
+   "protein": 110,
+   "health": 4
+  },
+  {
+   "date": "2026-01-11",
+   "base": 2500,
+   "extra": 0,
+   "eaten": 2010,
+   "protein": 132,
+   "health": 4
+  },
+  {
+   "date": "2026-01-12",
+   "base": 2500,
+   "extra": 0,
+   "eaten": 1850,
+   "protein": 128,
+   "health": 4
+  },
+  {
+   "date": "2026-01-13",
+   "base": 2500,
+   "extra": 0,
+   "eaten": 1980,
+   "protein": 118,
+   "health": 4
+  },
+  {
+   "date": "2026-01-14",
+   "base": 2500,
+   "extra": 0,
+   "eaten": 1900,
+   "protein": 130,
+   "health": 4
+  }
+ ]
+}

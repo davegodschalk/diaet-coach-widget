@@ -1,0 +1,14 @@
+{
+  "name": "diaet-coach",
+  "description": "Diät-Coach für Claude mit Widget für iPhone und iPad",
+  "owner": {
+    "name": "davegodschalk"
+  },
+  "plugins": [
+    {
+      "name": "diaet-coach-widget",
+      "source": "./diaet-coach-widget",
+      "description": "Essen per Foto erfassen, Kalorien und Protein im Blick behalten, tägliches Feedback und ein Widget für iPhone und iPad."
+    }
+  ]
+}
