@@ -1,6 +1,6 @@
 # Diät-Coach mit Widget
 
-Ein Skill für Claude: Du schickst Fotos von deinem Essen, Claude schätzt Kalorien und Protein, gibt dir jeden Morgen Feedback und hält ein Widget auf deinem iPhone oder iPad aktuell.
+Ein Plugin für Claude: Du schickst Fotos von deinem Essen, Claude schätzt Kalorien und Protein, gibt dir jeden Morgen Feedback und hält ein Widget auf deinem iPhone oder iPad aktuell.
 
 ![Das Widget in Klein, Mittel und Groß mit Beispielwerten](bilder/widget.png)
 
@@ -10,20 +10,25 @@ Die Werte im Bild sind erfunden.
 
 - Claude mit einem Pro-, Max- oder Ultra-Abo. Im kostenlosen Tarif gibt es keine Widgets.
 - Ein iPhone oder iPad mit iOS/iPadOS 26.4 oder neuer und die neueste Claude-App.
-- Für die Einrichtung am besten einen Computer mit Browser.
+- Für die Einrichtung einen Browser, am besten am Computer, oder die Claude-Desktop-App.
 
 ## Einrichten
 
-1. **Skill herunterladen:** [diaet-coach-widget.zip](https://github.com/davegodschalk/diaet-coach-widget/raw/main/diaet-coach-widget.zip). Die Datei nicht entpacken. Safari auf dem Mac entpackt sie manchmal von selbst; dann den Ordner `diaet-coach-widget` per Rechtsklick wieder komprimieren.
-2. **Code-Ausführung einschalten:** auf [claude.ai](https://claude.ai) unter *Settings > Capabilities* den Punkt *Code execution and file creation* aktivieren.
-3. **Skill hochladen:** in der Seitenleiste *Plugins > Add > Upload plugin* wählen und die ZIP-Datei auswählen. Steht dort stattdessen *Customize*, dann *Customize > Skills > + > Create skill > Upload a skill*.
+Du musst nichts herunterladen, der Link genügt.
+
+1. **Code-Ausführung einschalten:** auf [claude.ai](https://claude.ai) unter *Settings > Capabilities* den Punkt *Code execution and file creation* aktivieren, falls er aus ist.
+2. **Link einfügen:** [Customize > Plugins](https://claude.ai/customize/plugins) öffnen, *Add > Add marketplace* wählen und diesen Link einfügen:
+   ```
+   https://github.com/davegodschalk/diaet-coach-widget
+   ```
+3. **Plugin hinzufügen:** auf derselben Seite unter *Discover* den Eintrag *diaet-coach-widget* öffnen und auf *Add* klicken.
 4. **Projekt anlegen und Chat starten:** in Claude ein neues Projekt anlegen, darin einen Chat öffnen und schreiben:
    > Richte mir den Diät-Coach mit Widget ein.
 
    Claude fragt nach Größe, Alter, Gewicht und Zielen und baut dann dein eigenes Widget.
 5. **Widget auflegen:** die Claude-App auf dem iPhone oder iPad einmal öffnen. Dann den Home-Bildschirm gedrückt halten, *Bearbeiten > Widget hinzufügen > Claude* wählen, zu *Widgets* in der gewünschten Größe wischen und hinzufügen. Danach auf *Auswählen* tippen und „Tageswerte Diät“ nehmen.
 
-Je nach Sprache und App-Version können die Menüs etwas anders heißen. Offizielle Hilfe: [Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude), [Widgets](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios).
+Je nach Sprache und App-Version können die Menüs etwas anders heißen. Offizielle Hilfe: [Plugins](https://support.claude.com/en/articles/13837440-use-plugins-in-claude), [Widgets](https://support.claude.com/en/articles/18999074-make-your-own-home-screen-widgets-with-claude-for-ios).
 
 ## Im Alltag
 
@@ -40,6 +45,6 @@ iOS entscheidet, wann das Widget neu lädt. Neue Werte können deshalb verzöger
 
 ## Inhalt
 
-- `diaet-coach-widget.zip`: der fertige Skill zum Hochladen.
-- `diaet-coach-widget/SKILL.md`: derselbe Skill zum Lesen.
+- `diaet-coach-widget/`: das Plugin mit dem Skill (`skills/diaet-coach-widget/SKILL.md`).
+- `.claude-plugin/marketplace.json`: sorgt dafür, dass Claude das Plugin über den Link findet.
 - `vorlage/`: Code und Beispieldaten des Widgets, wie sie auch im Skill stehen.
