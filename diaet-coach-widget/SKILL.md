@@ -38,22 +38,23 @@ Feedback zum Vortag, nur Ernährung (Sport zählt nicht in die Punkte):
 ## 4. Empfehlung für die nächste Mahlzeit
 - An dem orientieren, was die Person tatsächlich isst: im Gedächtnis eine Essenshistorie führen (Lebensmittel, wie oft, typische Mahlzeiten und Uhrzeiten). Vor allem Varianten ihrer üblichen Gerichte vorschlagen und gezielt ergänzen, was fehlt (Gemüse, Protein, Ballaststoffe). Höchstens eine neue Idee auf einmal.
 - Nach dem Rest des Tages richten: fehlendes Protein, verbleibende kcal, fehlende Score-Punkte.
-- Form: title (max. ~50 Zeichen) + why (max. ~120 Zeichen) mit grober kcal- und Protein-Angabe.
-- Beim letzten Update des Abends schon die Frühstücksempfehlung für morgen als "morning" hinterlegen, damit das Widget morgens nie leer ist.
+- Form: title (max. ~45 Zeichen) + why (max. ~75 Zeichen) mit grober kcal- und Protein-Angabe. Längeres wird abgeschnitten.
+- Immer 3 Vorschläge hinterlegen: den besten als "tip", zwei Alternativen als "alts". Im großen Widget blättert der Pfeil durch sie.
+- Beim letzten Update des Abends schon die Frühstücksempfehlung für morgen (tip + alts) als "morning" hinterlegen, damit das Widget morgens nie leer ist.
 
 ## 5. Das Widget (soll exakt so aussehen wie im Original)
-Mit dem Skill iphone-widget-builder bauen, aber KEIN eigenes Design entwerfen: Schritt 1 (look) überspringen und widget.js WÖRTLICH aus der Vorlage unten übernehmen. Nur `CHAT` ersetzen durch den Link zum Projekt/Chat der Person (ein Tipp aufs Widget öffnet ihn zum Foto-Hochladen). Dann widget.json (unten) und data.json schreiben und ab Schritt 3 des Builder-Skills weitermachen (check, --page, veröffentlichen). Meldet check.mjs nur „design(small): the controls take 57 %“, ist das in Ordnung. Name: „Tageswerte Diät“.
+Mit dem Skill iphone-widget-builder bauen, aber KEIN eigenes Design entwerfen: Schritt 1 (look) überspringen und widget.js WÖRTLICH aus der Vorlage unten übernehmen. Nur `CHAT` ersetzen durch den Link zum Projekt/Chat der Person (ein Tipp aufs Widget öffnet ihn zum Foto-Hochladen, überall außer auf dem Pfeil). Dann widget.json (unten) und data.json schreiben und ab Schritt 3 des Builder-Skills weitermachen (check, --page, veröffentlichen). Meldet check.mjs nur „Kind: design only“ (z. B. „design(small): the controls take 57 %“ oder ohne Zielgewicht „37% of the height is empty“), ist das in Ordnung. Name: „Tageswerte Diät“.
 
 Aussehen (zur Kontrolle): dunkler Grund #0E1116, Schrift #F2F5F3 (grau 70 %), Neongrün #39FF6A, Orange #FF9F43, Rot #FF5A5F, Schrift „rounded“.
 - Klein: „Gewicht“ + Trendpfeil (15), Gewicht 28 fett, „Δ Defizit“ (13, grün/orange), „(noch X)“, Kalorienbalken 20 pt.
 - Mittel: links „Gewicht“ (15) + Gewicht 28 fett + Pfeil (grün runter, rot hoch), rechts „Protein heute“ + „X / Ziel g“ 20 fett (grün ab Ziel). Unten Zeile „gegessen / Verbrauch kcal  Δ Defizit  (noch X)“ (13) und Balken: gegessen weiß (orange über Soll), grüner Soll-Strich, Gesundheitspunkte (5 × 8 pt, #1FBF4A / #D5D9DE) links im weißen Teil.
-- Groß: wie mittel (Gewicht 34), darunter „Nächste Mahlzeit“ mit Titel (15 halbfett) und Begründung (13 grau, max. 4 Zeilen). Ganz unten, nur mit Zielgewicht: Zielbalken (grün = geschafft) und „Start → Ziel kg  X %  (noch Y kg)“; nur mit Zieldatum zusätzlich weiße Zeitmarke und „Tag x/y“.
+- Groß: wie mittel (Gewicht 34), darunter „Nächste Mahlzeit“ mit „1/3“ und grünem Pfeil-Symbol (blättert durch bis zu 3 Vorschläge), Titel (15 halbfett) und Begründung (13 grau, max. 4 Zeilen). Ganz unten, nur mit Zielgewicht: Zielbalken (grün = geschafft) und „Start → Ziel kg  X %  (noch Y kg)“; nur mit Zieldatum zusätzlich weiße Zeitmarke und „Tag x/y“.
 - Extragroß (iPad): zusätzlich „Defizit der letzten 7 Tage“ als Balken.
 - Sperrbildschirm: Protein-Ring; Gewicht / Defizit (noch X) / Protein; Zeile Gewicht · Defizit.
 
 widget.json:
 ```json
-{"name": "Tageswerte Diät", "prompt": "Widget für meine Diät: Gewicht mit Tendenz, Protein heute, Kalorien gegessen / Verbrauch, Defizit und was bis zum Soll-Defizit noch gegessen werden darf, Gesundheitsscore als Punkte im Balken, Empfehlung für die nächste Mahlzeit, optional Fortschritt zum Zielgewicht. Der Coach schreibt die Werte nach jedem Foto in die Daten.", "look": {"level": 3, "style": "Energy ledger", "idea": "Wie viel vom Tagesverbrauch schon gegessen ist", "hero": "Gewicht in kg, darunter die Kalorienbilanz als Balken", "archetype": "level", "palette": "Neongrün #39FF6A auf #0E1116", "type": "rounded, Gewicht 34"}, "hosts": [], "location": false, "settings": [], "connector": null, "feed": true, "updates": [{"kind": "chat", "origin": "inferred", "words": "Der Coach trägt nach jedem Foto die neuen Tageswerte ein"}, {"kind": "clock", "origin": "inferred", "every": 1440}]}
+{"name": "Tageswerte Diät", "prompt": "Widget für meine Diät: Gewicht mit Tendenz, Protein heute, Kalorien gegessen / Verbrauch, Defizit und was bis zum Soll-Defizit noch gegessen werden darf, Gesundheitsscore als Punkte im Balken, Empfehlung für die nächste Mahlzeit mit Pfeil für bis zu 3 Vorschläge, optional Fortschritt zum Zielgewicht. Der Coach schreibt die Werte nach jedem Foto in die Daten.", "look": {"level": 3, "style": "Energy ledger", "idea": "Wie viel vom Tagesverbrauch schon gegessen ist", "hero": "Gewicht in kg, darunter die Kalorienbilanz als Balken", "archetype": "level", "palette": "Neongrün #39FF6A auf #0E1116", "type": "rounded, Gewicht 34"}, "hosts": [], "location": false, "settings": [], "connector": null, "feed": true, "updates": [{"kind": "chat", "origin": "inferred", "words": "Der Coach trägt nach jedem Foto die neuen Tageswerte ein"}, {"kind": "clock", "origin": "inferred", "every": 1440}]}
 ```
 Verlangt check.mjs weitere Felder (z. B. "skill", "harness"), so ergänzen, wie es sagt.
 
@@ -65,7 +66,9 @@ const GROUND = "#0E1116", INK = "#F2F5F3", GRAY = "#F2F5F3B3", MUTED = "#F2F5F38
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
 const LEFT = { maxWidth: "infinity", frameAlign: "leading" };
 const DAY = 86400000;
-// A tap anywhere opens the chat of the person, where the photo of the meal goes in.
+// Fixed heights of the tip block, so that nothing moves when the suggestion changes.
+const TIPH = 130, TIPH_XL = 150;
+// A tap anywhere but the arrow opens the chat of the person, where the photo of the meal goes in.
 const CHAT = "https://claude.ai/";
 
 const dayKey = (ms, tz) => new Intl.DateTimeFormat("en-CA", { timeZone: tz }).format(new Date(ms));
@@ -79,12 +82,18 @@ const dnum = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)) 
 const t = (s, font, weight, o = {}) => Text(String(s), { font, weight, color: INK, lineLimit: 1, ...o });
 const gray = (s, font = 15, o = {}) => t(s, font, "regular", { color: GRAY, ...o });
 
+// The up to 2 alternatives ("alts") of a tip become tip2 and tip3: only large steps through them, small and medium show no tips.
+const spread = x => { if (!x) return x; const { alts, ...rest } = x; return { ...rest, tip2: alts?.[0] ?? null, tip3: alts?.[1] ?? null }; };
 // The values of today. A new day starts at 0 until the coach sends the first photo; until then the morning tip shows.
 function today(ctx) {
   const d = ctx.state.d, key = dayKey(ctx.now, ctx.timeZone), x = d?.today?.date === key ? d.today : null;
   const base = x?.base ?? d?.today?.base ?? BASE, extra = x?.extra ?? 0, eaten = x?.eaten ?? 0, protein = x?.protein ?? 0;
   const burn = base + extra, soll = Number(d?.deficitTarget) > 0 ? Number(d.deficitTarget) : SOLL;
-  return { health: Number(x?.health) || 0, tip: x?.tip?.title ? x.tip : d?.morning?.date === key && d.morning.tip?.title ? d.morning.tip : null,
+  // The coach's tip and its alternatives: the button beside the tip steps through them.
+  const src = x?.tip?.title ? x : d?.morning?.date === key && d.morning.tip?.title ? d.morning : null;
+  const tips = src ? [src.tip, src.tip2, src.tip3].filter(a => a?.title) : [];
+  const tipKey = key + "|" + (tips[0]?.title ?? ""), pick = ctx.state.pick?.key === tipKey && tips.length ? ctx.state.pick.i % tips.length : 0;
+  return { health: Number(x?.health) || 0, tip: tips[pick] ?? null, tipNo: pick + 1, tipCount: tips.length, tipKey,
     base, extra, burn, eaten, protein, deficit: burn - eaten, logged: !!x && (eaten > 0 || protein > 0),
     kg: d?.weight?.kg ?? null, prevKg: Number(d?.weight?.prevKg) > 0 ? Number(d.weight.prevKg) : null,
     goal: d?.proteinGoal ?? PROTEIN, soll, left: burn - soll - eaten };
@@ -154,7 +163,7 @@ function week(ctx, h) {
     const def = e ? e.base + (e.extra ?? 0) - e.eaten : 0, share = Math.min(1, Math.max(0, def) / 1000);
     return [i ? Spacer({ minLength: 0 }) : null, VStack({ spacing: 4, width: 40 },
       t(e ? n0(def) : " ", 13, "regular", { color: MUTED, privacy: true, minScale: 0.7 }),
-      ZStack({ align: "bottom", width: 14, height: h },
+      ZStack({ align: "bottom", width: 14, height: h, frameAlign: "bottom" },
         Capsule({ fill: e ? (def >= 0 ? GREEN : ORANGE) : TRACK, width: 14, height: Math.max(14, share * h) })),
       t(weekday(key), 13, i === 6 ? "semibold" : "regular", { color: i === 6 ? INK : GRAY }))];
   }));
@@ -177,33 +186,47 @@ function goalBlock(ctx, v, w) {
       total ? gray("Tag " + day + "/" + total, 13, { color: MUTED }) : null));
 }
 
-// Large is medium's top, then the coach's next meal tip, then the goal.
+// Large is medium's top, then the coach's next meal tip with its arrow, then the goal.
 function large(ctx, v, xl) {
   const w = ctx.width - 40;
   return VStack({ align: "leading", spacing: 0, ...FULL },
-    header(v, 34),
-    Spacer({ minLength: 16, maxLength: 20 }),
-    VStack({ spacing: 6, ...LEFT }, ledgerLine(v), bar(v, 20, w)),
-    Spacer({ minLength: 16, maxLength: 20 }),
-    VStack({ align: "leading", spacing: 4, ...LEFT },
-      gray("Nächste Mahlzeit", 15, LEFT),
-      v.tip ? t(v.tip.title, 15, "semibold", { lineLimit: 2, privacy: true, ...LEFT }) : t("Noch keine Empfehlung", 15, "semibold", { color: GRAY, ...LEFT }),
-      v.tip?.why ? gray(v.tip.why, 13, { lineLimit: xl ? 6 : 4, privacy: true, ...LEFT }) : null),
-    Spacer({ minLength: 16 }),
-    goalBlock(ctx, v, w),
+    // The arrow is a button of its own, so it stands outside the links.
+    Link(CHAT, VStack({ align: "leading", spacing: 0, ...LEFT },
+      header(v, 34),
+      Spacer({ minLength: 18, maxLength: 18 }),
+      VStack({ spacing: 6, ...LEFT }, ledgerLine(v), bar(v, 20, w)))),
+    Spacer({ minLength: 12, maxLength: 12 }),
+    VStack({ align: "leading", spacing: 4, maxWidth: "infinity", height: xl ? TIPH_XL : TIPH, frameAlign: "topLeading" },
+      HStack({ align: "center", spacing: 8, height: 32, ...LEFT },
+        gray("Nächste Mahlzeit", 15, LEFT),
+        v.tipCount > 1 ? [gray(v.tipNo + "/" + v.tipCount, 13, { color: MUTED }),
+          Button({ action: "nextTip", args: { key: v.tipKey, n: v.tipCount }, style: "plain", width: 32, height: 32 },
+            Icon("arrows-clockwise", { font: 17, weight: "bold", color: GREEN, label: "Anderer Vorschlag" }))] : null),
+      Link(CHAT, VStack({ align: "leading", spacing: 4, ...FULL, frameAlign: "topLeading" },
+        v.tip ? t(v.tip.title, 15, "semibold", { lineLimit: 2, privacy: true, ...LEFT }) : t("Noch keine Empfehlung", 15, "semibold", { color: GRAY, ...LEFT }),
+        v.tip?.why ? gray(v.tip.why, 13, { lineLimit: xl ? 6 : 4, privacy: true, ...LEFT }) : null))),
+    Link(CHAT, VStack({ spacing: 0, ...FULL }, Spacer({ minLength: 16 }), goalBlock(ctx, v, w))),
     xl ? [Spacer({ minLength: 16 }), t("Defizit der letzten 7 Tage", 15, "semibold", { ...LEFT, padding: { bottom: 8 } }), week(ctx, 96)] : null);
 }
 
 widget = {
   layout: 2,
-  initialState: { d: null },
+  initialState: { d: null, pick: null },
+  leftOut: { small: ["nextTip"], medium: ["nextTip"] },
+  actions: {
+    // Steps to the next of the coach's meal tips for this day.
+    async nextTip(ctx, a) {
+      const same = ctx.state.pick?.key === a?.key;
+      ctx.state.pick = { key: a?.key ?? "", i: ((same ? ctx.state.pick.i : 0) + 1) % Math.max(1, a?.n ?? 1) };
+    },
+  },
   refreshMinutes: 720,
-  async load(ctx) { ctx.state.d = storage.get("data", null); },
+  async load(ctx) { const d = storage.get("data", null); ctx.state.d = d && { ...d, today: spread(d.today), morning: spread(d.morning) }; },
   timeline(ctx) { const d = new Date(ctx.now); return Array.from({ length: 3 }, (_, i) => ({ at: new Date(d.getFullYear(), d.getMonth(), d.getDate() + i + 1).getTime() + 1000, state: {} })); },
   render(ctx) {
     const v = today(ctx), f = ctx.family;
-    const body = f === "small" ? small(ctx, v) : f === "medium" ? medium(ctx, v) : large(ctx, v, f === "extraLarge");
-    return VStack({ containerBackground: { linear: [GROUND, GROUND] }, tint: GREEN, color: INK, lineGap: 3, padding: 4, design: "rounded", ...FULL }, Link(CHAT, body));
+    const body = f === "small" ? Link(CHAT, small(ctx, v)) : f === "medium" ? Link(CHAT, medium(ctx, v)) : large(ctx, v, f === "extraLarge");
+    return VStack({ containerBackground: { linear: [GROUND, GROUND] }, tint: GREEN, color: INK, lineGap: 3, padding: 4, design: "rounded", ...FULL }, body);
   },
   lockScreen: {
     circular: ctx => { const v = today(ctx); return Gauge({ value: Math.min(v.protein, v.goal), min: 0, max: v.goal, label: "Protein", valueLabel: String(v.protein), style: "circularCapacity", privacy: true }); },
@@ -223,8 +246,10 @@ widget = {
  "proteinGoal": 130, "deficitTarget": 500,
  "goal": {"startKg": 82, "targetKg": 76, "start": "JJJJ-MM-TT", "end": "JJJJ-MM-TT"},
  "today": {"date": "JJJJ-MM-TT", "base": 2500, "extra": 0, "eaten": 0, "protein": 0, "health": 0,
-   "tip": {"title": "...", "why": "..."}},
- "morning": {"date": "JJJJ-MM-TT (morgen)", "tip": {"title": "...", "why": "..."}},
+   "tip": {"title": "...", "why": "..."},
+   "alts": [{"title": "...", "why": "..."}, {"title": "...", "why": "..."}]},
+ "morning": {"date": "JJJJ-MM-TT (morgen)", "tip": {"title": "...", "why": "..."},
+   "alts": [{"title": "...", "why": "..."}, {"title": "...", "why": "..."}]},
  "days": [{"date": "JJJJ-MM-TT", "base": 2500, "extra": 0, "eaten": 1900, "protein": 120, "health": 4}]}
 ```
 - base = Tagesverbrauch inkl. Aktivitätsfaktor; extra = nur zusätzlicher Sport.

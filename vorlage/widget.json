@@ -1,6 +1,6 @@
 {
  "name": "Tageswerte Diät",
- "prompt": "Widget für meine Diät: Gewicht mit Tendenz, Protein heute, Kalorien gegessen / Verbrauch, Defizit und was bis zum Soll-Defizit noch gegessen werden darf, Gesundheitsscore als Punkte im Balken, Empfehlung für die nächste Mahlzeit, optional Fortschritt zum Zielgewicht. Der Coach schreibt die Werte nach jedem Foto in die Daten.",
+ "prompt": "Widget für meine Diät: Gewicht mit Tendenz, Protein heute, Kalorien gegessen / Verbrauch, Defizit und was bis zum Soll-Defizit noch gegessen werden darf, Gesundheitsscore als Punkte im Balken, Empfehlung für die nächste Mahlzeit mit Pfeil für bis zu 3 Vorschläge, optional Fortschritt zum Zielgewicht. Der Coach schreibt die Werte nach jedem Foto in die Daten.",
  "look": {
   "level": 3,
   "style": "Energy ledger",
